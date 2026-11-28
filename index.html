@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Oazis: Çölü Yeşillendir</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#c98f55;--panel:rgba(24,16,10,.92);--ink:#fff3e0;--acc:#e07a2f;--grn:#3fae5a;--hud:rgba(22,13,6,.76);--hi:#fff3e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html,body{height:100%;margin:0;background:var(--bg);overflow:hidden;font-family:Nunito,system-ui,sans-serif;color:var(--ink);user-select:none}
+html,body{height:100%;margin:0;background:var(--bg);overflow:hidden;font-family:Nunito,system-ui,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
-.ui{position:fixed;inset:0;pointer-events:none}.ui>*{pointer-events:auto}
-#ov{display:flex;align-items:center;padding:4vh 5vw;background:linear-gradient(90deg,rgba(25,14,4,.48),transparent 72%)}
+.ui{position:fixed;inset:0;pointer-events:none;z-index:20}.ui>*{pointer-events:auto}
+#ov{display:flex;align-items:center;padding:4vh 5vw;background:linear-gradient(90deg,rgba(25,14,4,.48),transparent 72%);z-index:40}
 #ov.mid{justify-content:center;background:rgba(20,12,5,.62)}
 .panel{width:min(540px,100%);max-height:92vh;overflow:auto;background:var(--panel);backdrop-filter:blur(14px);border-radius:22px;padding:24px;box-shadow:0 24px 64px rgba(0,0,0,.55);border:1px solid rgba(255,220,170,.16)}
 h1{font:900 50px/1 Cinzel,Georgia,serif;margin:0;letter-spacing:.04em;color:#ff9b42}
@@ -31,7 +31,7 @@ h1{font:900 50px/1 Cinzel,Georgia,serif;margin:0;letter-spacing:.04em;color:#ff9
 .on{background:var(--acc)!important;color:#fff!important}
 label{display:block;font-weight:800;font-size:14px;margin:10px 0 2px}input[type=range]{width:100%}
 p.t{font-size:14px;line-height:1.55;margin:6px 0}
-#hud{color:var(--hi);font-weight:800}
+#hud{color:var(--hi);font-weight:800;z-index:25}
 .hb{position:absolute;background:var(--hud);backdrop-filter:blur(8px);border-radius:14px;padding:9px 14px;display:flex;align-items:center;gap:10px;pointer-events:none!important;border:1px solid rgba(255,255,255,.09)}
 #hm{left:14px;top:14px;font-size:21px;color:#ffd97d}#hw{left:14px;top:64px}#hg{left:50%;top:14px;transform:translateX(-50%);white-space:nowrap}
 #ht{right:14px;top:14px;font-size:13px}
@@ -45,10 +45,74 @@ p.t{font-size:14px;line-height:1.55;margin:6px 0}
 #hint{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);background:var(--hud);padding:9px 18px;border-radius:99px;font-size:14px;pointer-events:none!important;border:1px solid rgba(255,255,255,.1)}
 #toast{position:absolute;left:50%;top:20%;transform:translateX(-50%);background:var(--hud);padding:10px 20px;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none!important;border:1px solid rgba(255,217,125,.35);color:#ffd97d}
 #errbox{position:fixed;left:12px;right:12px;bottom:12px;z-index:999;background:#5c1111;color:#fff;padding:10px 14px;border-radius:12px;font-size:12px;font-family:monospace;display:none}
-@media (max-width:850px){.grid2{grid-template-columns:1fr}#hg{top:64px;left:auto;right:148px;transform:none}#mm-wrap{width:92px;height:92px}#keys{display:none}#ov{align-items:flex-end;padding:2vh 3vw}h1{font-size:38px}}
-.inp{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:inherit;font:inherit}#chat{position:absolute;left:14px;bottom:56px;width:min(420px,70vw)}#chatlog{position:absolute;left:14px;bottom:100px;font-size:13px;max-width:min(420px,70vw);text-shadow:0 1px 3px #000;pointer-events:none!important}#chatlog div{background:var(--hud);padding:4px 10px;border-radius:10px;margin-top:4px;width:fit-content}
+.inp{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:inherit;font:inherit}
+#chat{position:absolute;left:14px;bottom:56px;width:min(420px,70vw)}
+#chatlog{position:absolute;left:14px;bottom:100px;font-size:13px;max-width:min(420px,70vw);text-shadow:0 1px 3px #000;pointer-events:none!important}
+#chatlog div{background:var(--hud);padding:4px 10px;border-radius:10px;margin-top:4px;width:fit-content}
+
+/* Yatay mod uyarısı (mobil dikey tutulduğunda aktif olur) */
+#rot-guard{display:none;position:fixed;inset:0;z-index:9990;background:rgba(16,11,7,.96);backdrop-filter:blur(10px);color:#fff3e0;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px;pointer-events:auto}
+#rot-guard .rot-ico{font-size:48px;animation:rotSwing 1.5s ease-in-out infinite}
+@keyframes rotSwing{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-28deg)}}
+#rot-guard .rot-btn{padding:12px 20px;border-radius:14px;border:1px solid rgba(255,220,170,.35);background:var(--grn);color:#fff;font:800 14px Nunito,system-ui,sans-serif;cursor:pointer}
+@media (orientation:portrait) and (max-width:980px){
+  body.mob-play #rot-guard{display:flex}
+}
+
+/* Mobil dokunmatik kontroller (yatay modda oyun içinde görünür) */
+#mob-ui{display:none;position:fixed;inset:0;z-index:35;pointer-events:none}
+body.mob-play #mob-ui{display:block}
+@media (orientation:portrait) and (max-width:980px){
+  body.mob-play #mob-ui{display:none}
+}
+#joy-base{position:absolute;left:22px;bottom:22px;width:126px;height:126px;border-radius:50%;background:rgba(22,13,6,.45);border:1.5px solid rgba(255,243,222,.28);backdrop-filter:blur(6px);pointer-events:auto;touch-action:none}
+#joy-stick{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(224,122,47,.92);border:2px solid rgba(255,243,222,.78);box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none}
+#look-pad{position:fixed;left:36%;right:0;top:0;bottom:0;z-index:22;pointer-events:none;touch-action:none}
+body.mob-play #look-pad{pointer-events:auto}
+#mob-btns{position:absolute;right:20px;bottom:20px;display:grid;grid-template-columns:repeat(2,64px);gap:10px;pointer-events:auto;z-index:36}
+.mb{width:64px;height:64px;border-radius:18px;border:1.5px solid rgba(255,243,222,.3);background:rgba(22,13,6,.68);color:#fff3e0;font:800 11px Nunito,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;backdrop-filter:blur(6px);touch-action:none;cursor:pointer}
+.mb b{font-size:18px;line-height:1;font-weight:900}
+.mb.on,.mb:active{background:rgba(63,174,90,.9);border-color:#fff;transform:scale(.95)}
+#mob-top{position:absolute;right:14px;top:58px;display:flex;flex-direction:column;gap:8px;pointer-events:auto;z-index:36}
+.mb-mini{padding:8px 11px;border-radius:12px;border:1px solid rgba(255,243,222,.26);background:rgba(22,13,6,.72);color:#fff3e0;font:800 12px Nunito,system-ui,sans-serif;cursor:pointer}
+
+@media (max-width:850px){
+  .grid2{grid-template-columns:1fr}
+  #hg{top:64px;left:auto;right:148px;transform:none}
+  #mm-wrap{width:92px;height:92px}
+  #keys{display:none}
+  #ov{align-items:flex-end;padding:2vh 3vw}
+  h1{font-size:38px}
+  #hint{bottom:20px;font-size:12px;padding:7px 14px}
+}
 </style></head><body>
 <canvas id="c"></canvas>
+<div id="look-pad"></div>
+
+<div id="rot-guard">
+  <div class="rot-ico">📱↔️</div>
+  <div style="font-size:21px;font-weight:900;">Telefonu Yatay Çevir</div>
+  <div style="font-size:14px;opacity:.85;max-width:320px;line-height:1.45;">
+    Oyun yatay ekranda ve buton kontrolleriyle çalışır. Cihazı yatay konuma getir.
+  </div>
+  <button class="rot-btn" id="btnForceRot" type="button">Tam Ekran &amp; Yatay Kilitle</button>
+</div>
+
+<div id="mob-ui" aria-label="Mobil Yatay Kontroller">
+  <div id="mob-top">
+    <button class="mb-mini" id="btnMobShop" type="button">🛒 Ekipman</button>
+    <button class="mb-mini" id="btnMobRot" type="button">↻ Yatay</button>
+    <button class="mb-mini" id="btnMobPause" type="button">⏸ Menü</button>
+  </div>
+  <div id="joy-base"><div id="joy-stick"></div></div>
+  <div id="mob-btns">
+    <button class="mb" id="mbUse" type="button"><b>💧</b>Sula/Al</button>
+    <button class="mb" id="mbRun" type="button"><b>⚡</b>Koş</button>
+    <button class="mb" id="mbSpr" type="button"><b>🚿</b>Fıskiye</button>
+    <button class="mb" id="mbTwr" type="button"><b>🗼</b>Kule</button>
+  </div>
+</div>
+
 <div id="hud" class="ui" hidden>
   <div class="hb" id="hm">$0</div>
   <div class="hb" id="hw"><span id="tn">Kaşık</span><div class="bar"><i id="wb"></i></div><span id="wt"></span></div>
@@ -90,7 +154,11 @@ const UPG=[
   ['Otomatik fıskiye [F]','spr',16,380,1.75],
   ['Yağmur kulesi [G]','twr',10,1200,1.88],
   ['Yeraltı su kuyusu','well',8,1750,1.92],
-  ['Gökyüzü yağmur dronu','drone',5,3200,2.08],['Büyük hacim','cap',10,900,1.7],['Geniş sulama','rad',10,1100,1.75],['Ticaret anlaşması','inc',10,1500,1.8],['Güçlü fıskiye','spw',8,2000,1.8]
+  ['Gökyüzü yağmur dronu','drone',5,3200,2.08],
+  ['Büyük hacim','cap',10,900,1.7],
+  ['Geniş sulama','rad',10,1100,1.75],
+  ['Ticaret anlaşması','inc',10,1500,1.8],
+  ['Güçlü fıskiye','spw',8,2000,1.8]
 ];
 const DIF={kolay:{n:'Kolay',inc:1.35,ev:0},normal:{n:'Normal',inc:1,ev:0},zor:{n:'Zor',inc:.78,ev:.008}};
 
@@ -103,8 +171,24 @@ const MAPS=[
 let MAP=MAPS[0];
 
 let state='menu',money=0,tier=0,up={spd:0,scp:0,eff:0,spr:0,twr:0,well:0,drone:0,cap:0,rad:0,inc:0,spw:0},dif='normal',time=0,water=0,green=0,yaw=0,pitch=0,keys={},down=false,lockFail=false,tm=0,cy=2,bob=0,pi=0,asave=0,tt,sndT=0,mmT=0;
-let sprinklers=[],towers=[];let basePR=1,dynS=1,ema=16.7,adjT=0;const act=new Set();
+let sprinklers=[],towers=[];let basePR=1,dynS=1,ema=16.7,adjT=0;
 let cfg={q:2,sens:1,fov:75,snd:1};try{Object.assign(cfg,JSON.parse(localStorage.getItem('oazis-cfg')||'{}'))}catch(e){}
+
+const isTouchDevice=()=>('ontouchstart' in window)||(navigator.maxTouchPoints>0)||window.matchMedia('(pointer: coarse)').matches;
+const mobJoy={x:0,z:0,run:false};
+async function lockLandscape(){
+  try{
+    if(document.documentElement.requestFullscreen&&!document.fullscreenElement){
+      await document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{});
+    }
+    if(screen.orientation&&typeof screen.orientation.lock==='function'){
+      await screen.orientation.lock('landscape').catch(()=>{});
+    }
+  }catch(e){}
+}
+function syncMobileBody(){
+  document.body.classList.toggle('mob-play',isTouchDevice()&&state==='play');
+}
 
 const cv=$('#c');
 const rd=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
@@ -245,7 +329,6 @@ const GRID=S/N,N1=N+1,GR=[38,55,75],GP=gcol.map(h=>new T.Color(h)),FLP=[0xff7aa8
 const hf=(a,b,s)=>{const v=Math.sin(a*12.9898+b*78.233+s*37.719)*43758.5453;return v-Math.floor(v)};
 const gs=(x,z)=>{const ix=((x+HALF)/MC)|0,iz=((z+HALF)/MC)|0;return(ix<0||iz<0||ix>=M||iz>=M)?0:Gm[iz*M+ix]};
 function samp(arr,st,off,x,z){const u=cl((x+HALF)/GRID,0,N-.001),v=cl((z+HALF)/GRID,0,N-.001),i=u|0,j=v|0,fu=u-i,fv=v-j,k=j*N1+i;return(arr[k*st+off]*(1-fu)+arr[(k+1)*st+off]*fu)*(1-fv)+(arr[(k+N1)*st+off]*(1-fu)+arr[(k+N1+1)*st+off]*fu)*fv}
-function addGrass(){}
 function rebuildGrass(){
   const rr=GR[cfg.q]||55,ia=Math.round(P.x/GCs),ib=Math.round(P.z/GCs),rc=Math.ceil(rr/GCs),ar=grass.instanceMatrix.array,ca=grass.instanceColor.array;let n=0;gcx=P.x;gcz=P.z;windU.uFade.value=rr*.95;
   for(let a=-rc;a<=rc;a++)for(let b=-rc;b<=rc;b++){
@@ -338,7 +421,7 @@ function aim(maxD){
   const o=cam.position,dx=-Math.sin(yaw)*Math.cos(pitch),dy=Math.sin(pitch),dz=-Math.cos(yaw)*Math.cos(pitch);
   for(let d=.5;d<=maxD;d+=.35){
     const x=o.x+dx*d,y=o.y+dy*d,z=o.z+dz*d,h=H(x,z);
-    if(y<Math.max(h,WL))return{x,y,z,d,w:h<WL};
+    if(y<=Math.max(h,WL))return{x,y,z,d,w:h<=WL};
   }
   return null;
 }
@@ -346,7 +429,7 @@ function aim(maxD){
 let gtDirty=false;
 function pour(px,pz,dw,radOverride=0,paceFactor=1){
   const r=radOverride||getPourRadius(),c0=Math.max(0,Math.floor((px-r+HALF)/MC)),c1=Math.min(M-1,Math.ceil((px+r+HALF)/MC)),r0=Math.max(0,Math.floor((pz-r+HALF)/MC)),r1=Math.min(M-1,Math.ceil((pz+r+HALF)/MC)),boost=dw*(1+.12*up.eff)*6.5*paceFactor;let gain=0;
-  for(let a=r0;a<=r1;a++){const z=(a+.5)*MC-HALF,dz=z-pz;for(let b=c0;b<=c1;b++){const x=(b+.5)*MC-HALF,d=Math.hypot(x-px,dz);if(d>=r||x*x+z*z<LR*LR*.9)continue;
+  for(let a=r0;a<=r1;a++){const z=(a+.5)*MC-HALF,dz=z-pz;for(let b=c0;b<=c1;b++){const x=(b+.5)*MC-HALF,d=Math.hypot(x-px,dz);if(d>r||x*x+z*z<LR*LR*.9)continue;
     const q=1-d/r,i=a*M+b,o=Gm[i],n=Math.min(1,o+boost*q*q*(3-2*q));if(n>o){gain+=n-o;Gm[i]=n;GU[i]=n*255;if(o<.52&&n>=.52&&R()<.03)addTree(x,z)}}}
   if(!gain)return false;gtDirty=true;const prev=green;green=Math.min(GOAL,green+gain*CELL*1.15*paceFactor);money+=Math.max(0,green-prev)*DIF[dif].inc*.18*(1+.12*up.inc);
   if(!radOverride)emit(px,H(px,pz)+.35,pz,4,2.8);return true}
@@ -399,48 +482,142 @@ const eqSvg=(id)=>{
 
 const ov=$('#ov'),btn=(t,f,x='')=>`<button class="btn ${x}" onclick="${f}">${t}</button>`;
 const SCR={
-menu:()=>`<h1>OAZİS</h1><p class=sub>12 kat büyüyen çölü ekipman ve otomasyonlarla yeşillendir</p>${hasSave()?btn('Devam et<small>'+saveInfo()+'</small>','cont()','big'):''}${btn('Yeni oyun',"ui('newg')",hasSave()?'':'big')}${btn('Online oyna (arkadaşlarla)',"ui('online')")}${btn('Ayarlar',"ui('set')")}${btn('Nasıl oynanır',"ui('how')")}`,
-newg:()=>`<h1 style="font-size:34px">Yeni oyun</h1><p class=sub>Zorluk seç</p>${btn('Kolay<small>Gelir ×1,35 · rahat ilerleme</small>',"newGame('kolay')")}${btn('Normal<small>Dengeli · uzun soluklu vaha</small>',"newGame('normal')")}${btn('Zor<small>Gelir ×0,78 · su buharlaşması aktif</small>',"newGame('zor')")}${btn('Geri',"ui('menu')")}`,
-how:()=>`<h1 style="font-size:34px">Nasıl oynanır</h1><p class=t><b>WASD</b> yürü, <b>Shift</b> koş, <b>Fare</b> bak.<br><b>Gölde sol tık basılı tut:</b> su topla.<br><b>Kuru toprakta sol tık basılı tut:</b> suyu dök, sık yeşil çimler ve ağaçlar çıksın.<br><b>[F]</b> Fıskiye kur · <b>[G]</b> Yağmur kulesi kur · <b>[TAB]</b> Ekipman &amp; Otomasyon · <b>[ESC]</b> Menü.</p><p class=t>${fm(GOAL)} m² çöl alanını yeşillendirdiğinde vaha tamamlanır.</p>${btn('Geri',"ui('menu')")}`,
-pause:()=>`<h1 style="font-size:34px">Duraklatıldı</h1><p class=sub>Para: $${fm(money)} · %${Math.min(100,green/GOAL*100).toFixed(2).replace('.',',')} (${fm(green)} / ${fm(GOAL)} m²)</p>${btn('Devam et','resume()','big')}${netRoom?btn('Online odadan ayrıl',"netLeave();ui('pause')"):''}${btn('Ekipman & Otomasyon (TAB)',"openShop()")}${btn('Ayarlar',"ui('set')")}${btn('Kaydet','save()')}${btn('Kaydet ve ana menü','save(1);goMenu()')}`,
-set:()=>`<h1 style="font-size:34px">Ayarlar</h1><label>Grafik kalitesi</label><div class=row>${['Düşük','Orta','Yüksek'].map((n,i)=>`<button class="btn ${cfg.q==i?'on':''}" onclick="cfg.q=${i};gfx();ui('set')">${n}</button>`).join('')}</div><label>Fare hassasiyeti</label><input type=range min=.3 max=2.5 step=.1 value=${cfg.sens} oninput="cfg.sens=+this.value;sc2()"><label>Görüş alanı: ${cfg.fov}</label><input type=range min=60 max=100 step=1 value=${cfg.fov} oninput="cfg.fov=+this.value;gfx();sc2()" onchange="ui('set')"><label>Ses</label><div class=row><button class="btn ${cfg.snd?'on':''}" onclick="cfg.snd=1;sc2();ui('set')">Açık</button><button class="btn ${cfg.snd?'':'on'}" onclick="cfg.snd=0;sc2();ui('set')">Kapalı</button></div>${btn('Geri',"ui(state=='menu'?'menu':'pause')")}`,
+menu:()=>`<h1>OAZİS</h1><p class="sub">12 kat büyüyen çölü ekipman ve otomasyonlarla yeşillendir</p>${hasSave()?btn('Devam et<small>'+saveInfo()+'</small>','cont()','big'):''}${btn('Yeni oyun',`ui('newg')`,hasSave()?'':'big')}${btn('Online oyna (arkadaşlarla)',`ui('online')`)}${btn('Ayarlar',`ui('set')`)}${btn('Nasıl oynanır',`ui('how')`)}`,
+newg:()=>`<h1 style="font-size:34px">Yeni oyun</h1><p class="sub">Zorluk seç</p>${btn('Kolay<small>Gelir ×1,35 · rahat ilerleme</small>',`newGame('kolay')`)}${btn('Normal<small>Dengeli · uzun soluklu vaha</small>',`newGame('normal')`)}${btn('Zor<small>Gelir ×0,78 · su buharlaşması aktif</small>',`newGame('zor')`)}${btn('Geri',`ui('menu')`)}`,
+how:()=>`<h1 style="font-size:34px">Nasıl oynanır</h1><p class="t"><b>WASD</b> yürü, <b>Shift</b> koş, <b>Fare / Sağ Dokunmatik</b> bak.<br><b>Gölde sol tık / Sula-Al</b> basılı tut su topla.<br><b>Kuru toprakta sol tık / Sula-Al</b> basılı tut suyu dök, sık yeşil çimler ve ağaçlar çıksın.<br><b>[F]</b> Fıskiye kur · <b>[G]</b> Yağmur kulesi kur · <b>[TAB]</b> Ekipman &amp; Otomasyon · <b>[ESC]</b> Menü.</p><p class="t">${fm(GOAL)} m² çöl alanını yeşillendirdiğinde vaha tamamlanır.</p>${btn('Geri',`ui('menu')`)}`,
+pause:()=>`<h1 style="font-size:34px">Duraklatıldı</h1><p class="sub">Para $${fm(money)} · %${Math.min(100,green/GOAL*100).toFixed(2).replace('.',',')} (${fm(green)} / ${fm(GOAL)} m²)</p>${btn('Devam et','resume()','big')}${netRoom?btn('Online odadan ayrıl','netLeave();ui(\'pause\')'):''}${btn('Ekipman & Otomasyon (TAB)','openShop()')}${btn('Ayarlar',`ui('set')`)}${btn('Kaydet','save()')}${btn('Kaydet ve ana menü','save(1);goMenu()')}`,
+set:()=>`<h1 style="font-size:34px">Ayarlar</h1><label>Grafik kalitesi</label><div class="row">${['Düşük','Orta','Yüksek'].map((n,i)=>`<button class="btn ${cfg.q==i?'on':''}" onclick="cfg.q=${i};gfx();ui('set')">${n}</button>`).join('')}</div><label>Hassasiyet</label><input type="range" min=".3" max="2.5" step=".1" value="${cfg.sens}" oninput="cfg.sens=+this.value;sc2()"><label>Görüş alanı ${cfg.fov}</label><input type="range" min="60" max="100" step="1" value="${cfg.fov}" oninput="cfg.fov=+this.value;gfx();sc2()" onchange="ui('set')"><label>Ses</label><div class="row"><button class="btn ${cfg.snd?'on':''}" onclick="cfg.snd=1;sc2();ui('set')">Açık</button><button class="btn ${!cfg.snd?'on':''}" onclick="cfg.snd=0;sc2();ui('set')">Kapalı</button></div>${btn('Geri',`ui(state=='menu'?'menu':'pause')`)}`,
 shop:()=>{
-  let h=`<h1 style="font-size:32px">Ekipman &amp; Otomasyon</h1><p class=sub>Para: $${fm(money)}</p><div class="grid2">`;
+  let h=`<h1 style="font-size:32px">Ekipman &amp; Otomasyon</h1><p class="sub">Para $${fm(money)}</p><div class="grid2">`;
   const n=TOOLS[tier+1];
   if(n){
-    h+=`<div class="card"><div class="card-top"><div class="eq-ico">${eqSvg('t')}</div><div><div class="card-title">${n[0]}</div><div class="card-desc">Kap: ${n[1]} · Süre: ${n[2]} sn</div></div></div><button class="btn" ${money<n[3]?'disabled':''} onclick="buy('t')">Satın al · $${fm(n[3])}</button></div>`;
+    h+=`<div class="card"><div class="card-top"><div class="eq-ico">${eqSvg('t')}</div><div><div class="card-title">${n[0]}</div><div class="card-desc">Kap ${n[1]} · Süre ${n[2]} sn</div></div></div><button class="btn ${money<n[3]?'disabled':''}" onclick="buy('t')">Satın al · $${fm(n[3])}</button></div>`;
   }else{
-    h+=`<div class="card"><div class="card-top"><div class="eq-ico">${eqSvg('t')}</div><div><div class="card-title">Tüm Kaplar Açık</div><div class="card-desc">En üst su ekipmanındasın</div></div></div><button class="btn" disabled>Tamamlandı</button></div>`;
+    h+=`<div class="card"><div class="card-top"><div class="eq-ico">${eqSvg('t')}</div><div><div class="card-title">Tüm Kaplar Açık</div><div class="card-desc">En üst su ekipmanındasın</div></div></div><button class="btn disabled">Tamamlandı</button></div>`;
   }
   UPG.forEach(([nm,k,mx,b,g],i)=>{
     const l=up[k],p=Math.round(b*Math.pow(g,l));
     const desc=k=='spr'?'[F] ile yere otomatik fıskiye kur':k=='twr'?'[G] ile geniş alan yağmur kulesi kur':k=='well'?'Göl kıyısındaki kuyudan kaba su doldurur':k=='drone'?'Gökyüzünden gezip çevreyi sular':k=='cap'?'Kap hacmi +%15':k=='rad'?'Sulama yarıçapı +%8':k=='inc'?'Kazanç +%12':k=='spw'?'Fıskiye ve kule gücü +%20':'Yükseltme seviyesi';
     if(l>=mx){
-      h+=`<div class="card"><div class="card-top"><div class="eq-ico">${eqSvg(k)}</div><div><div class="card-title">${nm} (${l}/${mx})</div><div class="card-desc">${desc}</div></div></div><button class="btn" disabled>Azami Seviye</button></div>`;
+      h+=`<div class="card"><div class="card-top"><div class="eq-ico">${eqSvg(k)}</div><div><div class="card-title">${nm} (${l}/${mx})</div><div class="card-desc">${desc}</div></div></div><button class="btn disabled">Azami Seviye</button></div>`;
     }else{
-      h+=`<div class="card"><div class="card-top"><div class="eq-ico">${eqSvg(k)}</div><div><div class="card-title">${nm} (${l}/${mx})</div><div class="card-desc">${desc}</div></div></div><button class="btn" ${money<p?'disabled':''} onclick="buy(${i})">Al · $${fm(p)}</button></div>`;
+      h+=`<div class="card"><div class="card-top"><div class="eq-ico">${eqSvg(k)}</div><div><div class="card-title">${nm} (${l}/${mx})</div><div class="card-desc">${desc}</div></div></div><button class="btn ${money<p?'disabled':''}" onclick="buy(${i})">Al · $${fm(p)}</button></div>`;
     }
   });
   return h+`</div>`+btn('Kapat (TAB)','resume()');
 },
-end:()=>`<h1 style="font-size:34px">Çöl Yeşerdi!</h1><p class=t>${fm(GOAL)} m² vaha canlandı. Toplam süre: ${(time/3600).toFixed(1).replace('.',',')} saat.</p>${btn('Serbest devam et','resume()','big')}${btn('Ana menü','goMenu()')}`};
+end:()=>`<h1 style="font-size:34px">Çöl Yeşerdi!</h1><p class="t">${fm(GOAL)} m² vaha canlandı. Toplam süre ${(time/3600).toFixed(1).replace('.',',')} saat.</p>${btn('Serbest devam et','resume()','big')}${btn('Ana menü','goMenu()')}`};
 
 const sc2=()=>{try{localStorage.setItem('oazis-cfg',JSON.stringify(cfg))}catch(e){}};
-function ui(n){ov.hidden=false;ov.className='ui'+(n=='menu'||n=='newg'||n=='how'?'':' mid');ov.innerHTML='<div class=panel>'+SCR[n]()+'</div>';aimRing.visible=false}
+function ui(n){ov.hidden=false;ov.className='ui'+(n=='menu'||n=='newg'||n=='how'||n=='dif'||n=='online'?'':' mid');ov.innerHTML='<div class="panel">'+SCR[n]()+'</div>';aimRing.visible=false;syncMobileBody()}
 function buy(k){if(k=='t'){const n=TOOLS[tier+1];if(money<n[3])return;money-=n[3];tier++}else{const[,key,,b,g]=UPG[k],p=Math.round(b*Math.pow(g,up[key]));if(money<p)return;money-=p;up[key]++;syncStructures()}beep(520,.2,'triangle');save(1);ui('shop')}
-function openShop(){state='shop';try{document.exitPointerLock&&document.exitPointerLock()}catch(e){}ui('shop')}
-function goMenu(){netLeave();state='menu';$('#hud').hidden=true;try{document.exitPointerLock&&document.exitPointerLock()}catch(e){}ui('menu')}
-function tryLock(){if(lockFail||!cv.requestPointerLock)return;try{const r=cv.requestPointerLock();if(r&&r.catch)r.catch(()=>lockFail=true)}catch(e){lockFail=true}}
-function resume(){ov.hidden=true;$('#hud').hidden=false;state='play';tryLock()}
+function openShop(){state='shop';syncMobileBody();try{document.exitPointerLock&&document.exitPointerLock()}catch(e){}ui('shop')}
+function goMenu(){netLeave();state='menu';syncMobileBody();$('#hud').hidden=true;try{document.exitPointerLock&&document.exitPointerLock()}catch(e){}ui('menu')}
+function tryLock(){if(isTouchDevice()||lockFail||!cv.requestPointerLock)return;try{const r=cv.requestPointerLock();if(r&&r.catch)r.catch(()=>lockFail=true)}catch(e){lockFail=true}}
+function resume(){ov.hidden=true;$('#hud').hidden=false;state='play';syncMobileBody();if(isTouchDevice())lockLandscape();else tryLock()}
 function toast(s){const e=$('#toast');e.textContent=s;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,2400)}
 
 function gfx(){const q=cfg.q;basePR=q==0?1:Math.min(devicePixelRatio,q==1?1.5:2);rd.setPixelRatio(basePR*dynS);sun.castShadow=q>0;const m=q==1?1024:2048;sun.shadow.mapSize.set(m,m);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}gcx=1e9;cam.fov=cfg.fov;rd.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
-addEventListener('resize',gfx);gfx();
-document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement!==cv&&state=='play'){state='pause';ui('pause')}});
+addEventListener('resize',()=>{gfx();syncMobileBody()});
+addEventListener('orientationchange',()=>{setTimeout(()=>{gfx();syncMobileBody()},120)});
+gfx();
+
+document.addEventListener('pointerlockchange',()=>{if(!isTouchDevice()&&document.pointerLockElement!==cv&&state=='play'){state='pause';syncMobileBody();ui('pause')}});
 document.addEventListener('pointerlockerror',()=>lockFail=true);
-cv.addEventListener('mousedown',e=>{if(state!='play')return;if(!document.pointerLockElement&&!lockFail)tryLock();if(e.button==0)down=true});addEventListener('mouseup',()=>down=false);
+cv.addEventListener('mousedown',e=>{if(state!='play'||isTouchDevice())return;if(!document.pointerLockElement&&!lockFail)tryLock();if(e.button==0)down=true});addEventListener('mouseup',()=>{if(!isTouchDevice())down=false});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('mousemove',e=>{if(state!='play')return;if(document.pointerLockElement===cv||(lockFail&&(e.buttons&1||e.buttons&2))){yaw-=e.movementX*.0022*cfg.sens;pitch=cl(pitch-e.movementY*.0022*cfg.sens,-1.45,1.45)}});
+addEventListener('mousemove',e=>{if(state!='play'||isTouchDevice())return;if(document.pointerLockElement===cv||(lockFail&&(e.buttons&1||e.buttons&2))){yaw-=e.movementX*.0022*cfg.sens;pitch=cl(pitch-e.movementY*.0022*cfg.sens,-1.45,1.45)}});
+
+// Yatay mobil dokunmatik joystick, kamera sürükleme ve aksiyon butonları
+(function initMobileControls(){
+  const joyBase=$('#joy-base'),joyStick=$('#joy-stick'),lookPad=$('#look-pad');
+  const maxJoy=40;
+  let joyTouchId=null,lookTouchId=null,lastLookX=0,lastLookY=0;
+
+  function updateJoy(cx,cy,tx,ty){
+    let dx=tx-cx,dy=ty-cy;
+    const dist=Math.hypot(dx,dy);
+    if(dist>maxJoy){dx=(dx/dist)*maxJoy;dy=(dy/dist)*maxJoy}
+    joyStick.style.transform=`translate(${dx}px,${dy}px)`;
+    mobJoy.x=+(dx/maxJoy).toFixed(3);
+    mobJoy.z=+(dy/maxJoy).toFixed(3);
+  }
+  function resetJoy(){
+    joyTouchId=null;
+    joyStick.style.transform='translate(0px,0px)';
+    mobJoy.x=0;mobJoy.z=0;
+  }
+
+  joyBase.addEventListener('touchstart',e=>{
+    if(state!='play')return;
+    const t=e.changedTouches[0];if(!t)return;
+    joyTouchId=t.identifier;
+    const r=joyBase.getBoundingClientRect();
+    updateJoy(r.left+r.width/2,r.top+r.height/2,t.clientX,t.clientY);
+  },{passive:true});
+
+  joyBase.addEventListener('touchmove',e=>{
+    if(joyTouchId===null||state!='play')return;
+    const r=joyBase.getBoundingClientRect();
+    for(const t of e.changedTouches){
+      if(t.identifier===joyTouchId){updateJoy(r.left+r.width/2,r.top+r.height/2,t.clientX,t.clientY);break}
+    }
+  },{passive:true});
+
+  joyBase.addEventListener('touchend',e=>{
+    for(const t of e.changedTouches)if(t.identifier===joyTouchId){resetJoy();break}
+  },{passive:true});
+  joyBase.addEventListener('touchcancel',resetJoy,{passive:true});
+
+  lookPad.addEventListener('touchstart',e=>{
+    if(state!='play')return;
+    for(const t of e.changedTouches){
+      if(lookTouchId===null){
+        lookTouchId=t.identifier;lastLookX=t.clientX;lastLookY=t.clientY;break;
+      }
+    }
+  },{passive:true});
+
+  lookPad.addEventListener('touchmove',e=>{
+    if(lookTouchId===null||state!='play')return;
+    for(const t of e.changedTouches){
+      if(t.identifier===lookTouchId){
+        const dx=t.clientX-lastLookX,dy=t.clientY-lastLookY;
+        lastLookX=t.clientX;lastLookY=t.clientY;
+        yaw-=dx*.0052*cfg.sens;
+        pitch=cl(pitch-dy*.0046*cfg.sens,-1.45,1.45);
+        break;
+      }
+    }
+  },{passive:true});
+
+  const endLook=e=>{
+    for(const t of e.changedTouches)if(t.identifier===lookTouchId){lookTouchId=null;break}
+  };
+  lookPad.addEventListener('touchend',endLook,{passive:true});
+  lookPad.addEventListener('touchcancel',endLook,{passive:true});
+
+  const mbUse=$('#mbUse');
+  const setUse=v=>{down=v;mbUse.classList.toggle('on',v)};
+  mbUse.addEventListener('touchstart',e=>{e.preventDefault();if(state=='play')setUse(true)},{passive:false});
+  mbUse.addEventListener('touchend',e=>{e.preventDefault();setUse(false)},{passive:false});
+  mbUse.addEventListener('touchcancel',()=>setUse(false),{passive:true});
+
+  const mbRun=$('#mbRun');
+  const setRun=v=>{mobJoy.run=v;mbRun.classList.toggle('on',v)};
+  mbRun.addEventListener('touchstart',e=>{e.preventDefault();if(state=='play')setRun(true)},{passive:false});
+  mbRun.addEventListener('touchend',e=>{e.preventDefault();setRun(false)},{passive:false});
+  mbRun.addEventListener('touchcancel',()=>setRun(false),{passive:true});
+
+  $('#mbSpr').addEventListener('touchstart',e=>{e.preventDefault();placeStructure('spr')},{passive:false});
+  $('#mbTwr').addEventListener('touchstart',e=>{e.preventDefault();placeStructure('twr')},{passive:false});
+
+  $('#btnForceRot').addEventListener('click',lockLandscape);
+  $('#btnMobRot').addEventListener('click',lockLandscape);
+  $('#btnMobShop').addEventListener('click',()=>{if(state=='play')openShop()});
+  $('#btnMobPause').addEventListener('click',()=>{if(state=='play'){state='pause';syncMobileBody();ui('pause')}});
+})();
+
 addEventListener('keydown',e=>{
   if(e.target&&e.target.tagName=='INPUT')return;
   keys[e.code]=true;
@@ -448,16 +625,17 @@ addEventListener('keydown',e=>{
   if(e.code=='Tab'){e.preventDefault();if(state=='play')openShop();else if(state=='shop')resume()}
   if(e.code=='KeyF'&&state=='play')placeStructure('spr');
   if(e.code=='KeyG'&&state=='play')placeStructure('twr');
-  if(e.code=='Escape'&&state=='play'){state='pause';try{document.exitPointerLock&&document.exitPointerLock()}catch(err){}ui('pause')}
+  if(e.code=='Escape'&&state=='play'){state='pause';syncMobileBody();try{document.exitPointerLock&&document.exitPointerLock()}catch(err){}ui('pause')}
   if(e.code=='Space')e.preventDefault();
 });
-addEventListener('keyup',e=>keys[e.code]=false);addEventListener('beforeunload',()=>{if(state!='menu'&&money+green>0)save(1)});
+addEventListener('keyup',e=>keys[e.code]=false);addEventListener('beforeunload',()=>{if(state!='menu'&&(money+green>0))save(1)});
 
-// ===== Gece-gündüz =====
+// ---- Gece-gündüz ----
 const cNight=new T.Color(0x070d22),cDay=new T.Color(0x2e72d8),hNight=new T.Color(0x101a34),hDay=new T.Color(0xf2b985),hDawn=new T.Color(0xff8a4a);
 function dayCycle(){skyU.uT.value=tm;const a=tm/900*6.2832+.25,el=Math.sin(a)*.85+.25;SUN.set(Math.cos(a)*.8,el,.35).normalize();const d=ss(-.12,.28,SUN.y),dw=1-Math.abs(cl(SUN.y/.35,-1,1));
   skyU.zenith.value.copy(cNight).lerp(cDay,d);skyU.horizon.value.copy(hNight).lerp(hDay,d).lerp(hDawn,dw*dw*.5);fog.color.copy(skyU.horizon.value);sun.intensity=2.25*d;hemi.intensity=.22+.56*d}
-// ===== Online (room) =====
+
+// ---- Online (room) ----
 let net=null,netRoom=null,netT=0,netPour=null,lastSent='',chatMsg='',chatSeq=0,myName='Oyuncu'+((R()*900+100)|0),roomCode='vaha';const remotes=new Map(),PCOL=[0xe07a2f,0x3fae5a,0x4a7fe0,0xd94f70,0xf2c94c,0x9b6bd6],myCol=PCOL[(R()*6)|0];
 try{const d=JSON.parse(localStorage.getItem('oazis-net'));if(d){myName=d.n||myName;roomCode=d.r||roomCode}}catch(e){}
 function mkAvatar(col,name){const g=new T.Group(),m=new T.MeshStandardMaterial({color:col,roughness:.4}),add=(geo,mt,x,y,z)=>{const o=new T.Mesh(geo,mt);o.position.set(x,y,z);o.castShadow=true;g.add(o);return o};
@@ -468,21 +646,22 @@ function mkAvatar(col,name){const g=new T.Group(),m=new T.MeshStandardMaterial({
 function chatAdd(who,txt){const l=$('#chatlog'),d=document.createElement('div');d.textContent=who+': '+txt;l.appendChild(d);while(l.children.length>6)l.removeChild(l.firstChild);setTimeout(()=>d.remove(),14000)}
 function onPeers(ch){const seen=new Set();for(const p of ch.peers){if(p.isMe)continue;const d=p.presence||{};if(typeof d.x!='number'||typeof d.z!='number')continue;seen.add(p.peer);let r=remotes.get(p.peer);
   if(!r){const nm=String(d.n||'Oyuncu').slice(0,14);r={g:mkAvatar(PCOL.includes(d.c)?d.c:0xe07a2f,nm),pn:nm,cs:d.cs||0,tier:0};r.g.position.set(d.x,H(d.x,d.z),d.z);sc.add(r.g);remotes.set(p.peer,r);chatAdd('Sistem',nm+' katıldı')}
-  r.tx=cl(d.x,-MAX_R,MAX_R);r.tz=cl(d.z,-MAX_R,MAX_R);r.ty=+d.y||0;r.tier=cl(d.t|0,0,TOOLS.length-1);r.pour=Array.isArray(d.p)&&typeof d.p[0]=='number'&&typeof d.p[1]=='number'?d.p:null;
+  r.tx=cl(d.x,-MAX_R,MAX_R);r.tz=cl(d.z,-MAX_R,MAX_R);r.ty=+(d.y||0);r.tier=cl(d.t||0,0,TOOLS.length-1);r.pour=Array.isArray(d.p)&&typeof d.p[0]=='number'&&typeof d.p[1]=='number'?d.p:null;
   if(d.ch&&d.cs!==r.cs){r.cs=d.cs;chatAdd(r.pn,String(d.ch).slice(0,120))}}
   for(const [k,r] of remotes)if(!seen.has(k)){sc.remove(r.g);remotes.delete(k);chatAdd('Sistem',r.pn+' ayrıldı')}}
 async function netJoin(code){try{if(typeof claude=='undefined')throw 0;net=net||await claude.use('room');if(!net)throw 0;netRoom=await net.join(code);netRoom.onPeers(onPeers,()=>{});onPeers({peers:netRoom.peers()});toast('Online odaya bağlandın: '+code.replace('oazis-',''))}catch(e){netRoom=null;toast('Online bağlanılamadı: sayfa paylaşılmış ve giriş yapılmış olmalı')}}
 function netLeave(){if(netRoom){try{netRoom.leave()}catch(e){}netRoom=null}remotes.forEach(r=>sc.remove(r.g));remotes.clear();lastSent=''}
 function goOnline(useSave){myName=($('#nm').value||'Oyuncu').replace(/[^\p{L}\p{N} _.-]/gu,'').slice(0,14)||'Oyuncu';roomCode=($('#rm').value||'vaha').toLowerCase().replace(/[^a-z0-9_.-]/g,'').slice(0,20)||'vaha';try{localStorage.setItem('oazis-net',JSON.stringify({n:myName,r:roomCode}))}catch(e){}
   if(useSave&&hasSave())cont();else newGame('normal');netJoin('oazis-'+MAP.id+'-'+roomCode)}
-function openChat(){state='chat';try{document.exitPointerLock()}catch(e){}const i=$('#chat');i.hidden=false;i.value='';i.focus()}
+function openChat(){state='chat';syncMobileBody();try{document.exitPointerLock()}catch(e){}const i=$('#chat');i.hidden=false;i.value='';i.focus()}
 $('#chat').addEventListener('keydown',e=>{if(e.code=='Enter'||e.code=='Escape'){if(e.code=='Enter'){const v=e.target.value.trim().slice(0,120);if(v&&netRoom){chatMsg=v;chatSeq++;chatAdd(myName,v)}}e.target.hidden=true;e.target.blur();resume()}});
-SCR.dif=SCR.newg;SCR.newg=()=>`<h1 style="font-size:34px">Harita seç</h1><p class=sub>Yeni bir vaha, yeni bir çöl</p>${MAPS.map((m,i)=>btn(`${m.n}<small>${m.d} · hedef ${fm(m.goal)} m²</small>`,`selMap=${i};ui('dif')`)).join('')}${btn('Geri',"ui('menu')")}`;
-SCR.online=()=>`<h1 style="font-size:34px">Online</h1><p class=sub>Aynı oda kodundaki oyuncular aynı çölde buluşur</p><p class=t>Arkadaşlarının girebilmesi için sayfayı Paylaş menüsünden davet et. Birbirinizi, sulamalarınızı ve mesajlarınızı görürsünüz (Enter ile sohbet). Para ve ilerleme herkese özeldir.</p><label>Takma ad</label><input id=nm class=inp maxlength=14 value="${myName}"><label>Oda kodu</label><input id=rm class=inp maxlength=20 value="${roomCode}">${hasSave()?btn('Kayıtlı oyunla bağlan',"goOnline(1)",'big'):''}${btn('Yeni oyunla bağlan (Normal)',"goOnline(0)",hasSave()?'':'big')}${btn('Geri',"ui('menu')")}`;
+SCR.dif=SCR.newg;SCR.newg=()=>`<h1 style="font-size:34px">Harita seç</h1><p class="sub">Yeni bir vaha, yeni bir çöl</p>${MAPS.map((m,i)=>btn(`${m.n}<small>${m.d} · hedef ${fm(m.goal)} m²</small>`,`selMap=${i};ui('dif')`)).join('')}${btn('Geri',`ui('menu')`)}`;
+SCR.online=()=>`<h1 style="font-size:34px">Online</h1><p class="sub">Aynı oda kodundaki oyuncular aynı çölde buluşur</p><p class="t">Arkadaşlarının girebilmesi için sayfayı Paylaş menüsünden davet et. Birbirinizi, sulamalarınızı ve mesajlarınızı görürsünüz (Enter ile sohbet). Para ve ilerleme herkese özeldir.</p><label>Takma ad</label><input id="nm" class="inp" maxlength="14" value="${myName}"><label>Oda kodu</label><input id="rm" class="inp" maxlength="20" value="${roomCode}">${hasSave()?btn('Kayıtlı oyunla bağlan','goOnline(1)','big'):''}${btn('Yeni oyunla bağlan (Normal)','goOnline(0)',hasSave()?'':'big')}${btn('Geri',`ui('menu')`)}`;
 function netTick(dt){if(!netRoom)return;netT+=dt;
   if(netT>.07&&state!='menu'){netT=0;const o={x:+P.x.toFixed(1),z:+P.z.toFixed(1),y:+(yaw+Math.PI).toFixed(2),n:myName,c:myCol,t:tier,p:netPour,ch:chatMsg,cs:chatSeq},j=JSON.stringify(o);if(j!==lastSent){lastSent=j;netRoom.presence(o).catch(()=>{})}}
   remotes.forEach(r=>{const g=r.g,k=Math.min(1,dt*10);g.position.x=lerp(g.position.x,r.tx,k);g.position.z=lerp(g.position.z,r.tz,k);g.position.y=Math.max(H(g.position.x,g.position.z),WL-.9);let da=r.ty-g.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));g.rotation.y+=da*k;
-    if(r.pour){const cc=TOOLS[r.tier][1],m0=money;pour(r.pour[0],r.pour[1],Math.max(.18,cc/2)*dt,Math.max(6,2.5*Math.pow(cc,.36)),1);money=m0;if(R()<.5)emit(r.pour[0],H(r.pour[0],r.pour[1])+.4,r.pour[1],1,2.5)}})}
+    if(r.pour){const cc=TOOLS[r.tier][1],m0=money;pour(r.pour[0],r.pour[1],Math.max(.18,cc*2)*dt,Math.max(6,2.5*Math.pow(cc,.36)),1);money=m0;if(R()<.5)emit(r.pour[0],H(r.pour[0],r.pour[1])+.4,r.pour[1],1,2.5)}})}
+
 let last=performance.now();const cp=new T.Vector3();
 function loop(now){
   requestAnimationFrame(loop);
@@ -497,7 +676,7 @@ function loop(now){
 
   if(state=='play'){
     if(up.well>0&&water<cap()){
-      water=Math.min(cap(),water+up.well*.45*dt);
+      water=Math.min(cap(),water+up.well*4.5*dt);
       wellCore.rotation.y+=dt*2.4;
     }
 
@@ -550,9 +729,20 @@ function loop(now){
   let moving=0,pouring=0;netPour=null;
   if(state=='play'){
     time+=dt;asave+=dt;if(asave>25){asave=0;save(1)}
-    const f=(keys.KeyW?1:0)-(keys.KeyS?1:0),s=(keys.KeyD?1:0)-(keys.KeyA?1:0),l=Math.hypot(f,s)||1,sp=11*(1+.12*up.spd)*(keys.ShiftLeft?1.85:1)*(H(P.x,P.z)<WL-.4?.55:1);
-    yaw-=((keys.ArrowLeft?1:0)-(keys.ArrowRight?1:0))*dt*1.8;pitch=cl(pitch+((keys.ArrowUp?1:0)-(keys.ArrowDown?1:0))*dt*1.5,-1.45,1.45);
-    P.x+=(-Math.sin(yaw)*f+Math.cos(yaw)*s)/l*sp*dt;P.z+=(-Math.cos(yaw)*f-Math.sin(yaw)*s)/l*sp*dt;const r=Math.hypot(P.x,P.z);if(r>MAX_R){P.x*=MAX_R/r;P.z*=MAX_R/r}
+    let f=(keys.KeyW?1:0)-(keys.KeyS?1:0);
+    let s=(keys.KeyD?1:0)-(keys.KeyA?1:0);
+    if(Math.hypot(mobJoy.x,mobJoy.z)>.05){
+      s+=mobJoy.x;
+      f-=mobJoy.z;
+    }
+    const l=Math.hypot(f,s)||1;
+    const isRunning=keys.ShiftLeft||keys.ShiftRight||mobJoy.run;
+    const sp=11*(1+.12*up.spd)*(isRunning?1.85:1)*(H(P.x,P.z)<WL-.4?.55:1);
+    yaw-=((keys.ArrowLeft?1:0)-(keys.ArrowRight?1:0))*dt*1.8;
+    pitch=cl(pitch+((keys.ArrowUp?1:0)-(keys.ArrowDown?1:0))*dt*1.5,-1.45,1.45);
+    P.x+=(-Math.sin(yaw)*f+Math.cos(yaw)*s)/l*sp*dt;
+    P.z+=(-Math.cos(yaw)*f-Math.sin(yaw)*s)/l*sp*dt;
+    const r=Math.hypot(P.x,P.z);if(r>MAX_R){P.x*=MAX_R/r;P.z*=MAX_R/r}
     moving=(f||s)?1:0;bob+=moving*sp*dt*1.3;cy=lerp(cy,Math.max(H(P.x,P.z),WL-.9)+1.7,Math.min(1,dt*12));
     water-=water*DIF[dif].ev*dt;const A=aim(Math.max(16,reach())),c=cap();let hint='';
 
@@ -571,17 +761,17 @@ function loop(now){
     }
 
     if(A&&A.w&&A.d<=16){
-      hint=water<c?'Basılı tut: su topla':'Kabın dolu — kuru toprağa git';
+      hint=water<c?(isTouchDevice()?'Sula/Al basılı tut su topla':'Basılı tut su topla'):'Kabın dolu — kuru toprağa git';
       if(down&&water<c){
-        water=Math.min(c,water+c/TOOLS[tier][2]*(1+.2*up.scp)*dt);
+        water=Math.min(c,water+c*TOOLS[tier][2]*(1+.2*up.scp)*dt);
         if(R()<.45)emit(A.x,WL+.1,A.z,1,1.5);
         sndT-=dt;if(sndT<=0){splashSnd(false);sndT=.14}
       }
     }
     else if(A&&!A.w&&A.d<=reach()){
-      hint=water>.001?'Basılı tut: sula':'Göle gidip su topla';
+      hint=water>.001?(isTouchDevice()?'Sula/Al basılı tut sula':'Basılı tut sula'):'Göle gidip su topla';
       if(down&&water>.001){
-        const req=Math.min(water,Math.max(.18,c/2)*dt);
+        const req=Math.min(water,Math.max(.18,c*2)*dt);
         if(pour(A.x,A.z,req,0,1)){netPour=[+A.x.toFixed(1),+A.z.toFixed(1)];
           water-=req;pouring=1;
           sndT-=dt;if(sndT<=0){splashSnd(true);sndT=.11}
@@ -592,7 +782,7 @@ function loop(now){
     else hint=water>.001?'Kuru toprağa bak ve sula':'Göle bak ve su topla';
 
     $('#hint').textContent=hint;
-    if(green>=GOAL&&state=='play'){state='end';try{document.exitPointerLock&&document.exitPointerLock()}catch(e){}ui('end');beep(520,.8,'triangle',.1)}
+    if(green>=GOAL&&state=='play'){state='end';syncMobileBody();try{document.exitPointerLock&&document.exitPointerLock()}catch(e){}ui('end');beep(520,.8,'triangle',.1)}
     $('#hm').textContent='$'+fm(money);$('#tn').textContent=TOOLS[tier][0];$('#wb').style.width=cl(water/c,0,1)*100+'%';$('#wt').textContent=(water<10?water.toFixed(1):Math.round(water))+'/'+c;
     const pc=Math.min(100,green/GOAL*100);$('#gb').style.width=pc+'%';$('#gt').textContent='%'+pc.toFixed(2).replace('.',',')+' ('+fm(green)+' / '+fm(GOAL)+' m²)';
     const m=time/60;$('#ht').textContent=Math.floor(m/60)+' sa '+Math.floor(m%60)+' dk · '+DIF[dif].n+(netRoom?' · Çevrimiçi '+(remotes.size+1):'');
